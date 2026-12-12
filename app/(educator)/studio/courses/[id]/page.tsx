@@ -55,7 +55,7 @@ function LessonEditor({ lesson, onChange, onClose }: { lesson: Lesson | null; on
         <div>
           <Label htmlFor="lv">Video link</Label>
           <Input id="lv" className="mt-1.5" value={lesson.videoUrl} onChange={(e) => set("videoUrl", e.target.value)} placeholder="https://youtube.com/watch?v=… or Vimeo link" />
-          <p className="mt-1 text-xs text-muted-foreground">Paste a YouTube or Vimeo link. Video hosting is not part of this prototype.</p>
+          <p className="mt-1 text-xs text-muted-foreground">Paste a YouTube or Vimeo link.</p>
         </div>
       )}
       <div><Label htmlFor="lc">{lesson.type === "video" ? "Lesson notes" : "Lesson content"}</Label><Textarea id="lc" rows={10} className="mt-1.5 font-[inherit] leading-relaxed" value={lesson.content} onChange={(e) => set("content", e.target.value)} placeholder="Write the lesson. Separate paragraphs with a blank line." /></div>

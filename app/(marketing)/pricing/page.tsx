@@ -1,6 +1,5 @@
 import { PageHero, PricingTable, FAQ, FinalCTA } from "@/components/marketing/sections";
 
-export const metadata = { title: "Pricing" };
 
 const rows: [string, string, string, string][] = [
   ["Published courses", "3", "Unlimited", "Unlimited"],

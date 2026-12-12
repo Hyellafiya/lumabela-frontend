@@ -13,7 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
-import { EmptyState, PageHeader, SampleBadge, StatCard, StatusBadge } from "@/components/shared/ui-bits";
+import { EmptyState, PageHeader, StatCard, StatusBadge } from "@/components/shared/ui-bits";
 import { PersonAvatar } from "@/components/shared/avatar";
 import { CoverArt } from "@/components/shared/cover-art";
 import { AreaTrend } from "@/components/analytics/charts";
@@ -66,7 +66,7 @@ function PaymentsInner() {
 
   return (
     <div>
-      <PageHeader eyebrow="Business" title="Payments" description="Course pricing, sample transactions, your Lumabela plan and payout settings." actions={<SampleBadge label="Simulated payments — no real money" />} />
+      <PageHeader eyebrow="Business" title="Payments" description="Course pricing, transactions, your Lumabela plan and payout settings." />
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="mb-5 w-full justify-start overflow-x-auto scrollbar-none sm:w-auto">
           <TabsTrigger value="transactions">Transactions</TabsTrigger><TabsTrigger value="pricing">Course pricing</TabsTrigger><TabsTrigger value="billing">Plan & billing</TabsTrigger><TabsTrigger value="settings">Payment settings</TabsTrigger>
@@ -79,7 +79,7 @@ function PaymentsInner() {
             <StatCard label="Pending" value={formatMoney(pending, cur)} icon={Banknote} />
             <StatCard label="Est. processing fees" value={formatMoney(fees, cur)} icon={ArrowDownRight} hint="Illustrative 1.5%" />
           </div>
-          <Card className="mb-5 p-5"><div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-semibold">Sample revenue, last 6 months</h2><SampleBadge /></div><AreaTrend data={monthly} x="label" series={[{ key: "value", name: "Revenue" }]} height={210} format={(v: number) => formatMoney(v * 100, cur)} yFormat={(v: number) => compactNumber(v)} /></Card>
+          <Card className="mb-5 p-5"><div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-semibold">Revenue, last 6 months</h2></div><AreaTrend data={monthly} x="label" series={[{ key: "value", name: "Revenue" }]} height={210} format={(v: number) => formatMoney(v * 100, cur)} yFormat={(v: number) => compactNumber(v)} /></Card>
           <div className="mb-4 flex flex-col gap-3 lg:flex-row">
             <div className="relative flex-1"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" /><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search student, course or reference" className="pl-9" aria-label="Search transactions" /></div>
             <div className="grid grid-cols-2 gap-2 sm:flex">
@@ -138,10 +138,10 @@ function PaymentsInner() {
               </Card>); })}
           </div>
           <Card className="mt-5 overflow-hidden">
-            <div className="flex items-center justify-between border-b px-4 py-3"><h3 className="text-sm font-semibold">Billing history</h3><SampleBadge /></div>
+            <div className="flex items-center justify-between border-b px-4 py-3"><h3 className="text-sm font-semibold">Billing history</h3></div>
             <ul className="divide-y text-sm">
               {[0, 1, 2, 3].map((i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const p = plans.find((x) => x.id === state.settings.plan)!; return (
-                <li key={i} className="flex items-center justify-between gap-3 px-4 py-3"><span>{p.name} plan · {d.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</span><span className="flex items-center gap-3"><span className="tabular">{p.ngn ? `₦${p.ngn.toLocaleString()}` : "Free"}</span><StatusBadge status="paid" /><Button size="icon-sm" variant="ghost" aria-label="Download invoice" onClick={() => toast("Invoices aren't generated in this prototype")}><Download /></Button></span></li>); })}
+                <li key={i} className="flex items-center justify-between gap-3 px-4 py-3"><span>{p.name} plan · {d.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</span><span className="flex items-center gap-3"><span className="tabular">{p.ngn ? `₦${p.ngn.toLocaleString()}` : "Free"}</span><StatusBadge status="paid" /><Button size="icon-sm" variant="ghost" aria-label="Download invoice" onClick={() => toast("Invoices aren't generated")}><Download /></Button></span></li>); })}
             </ul>
           </Card>
         </TabsContent>
@@ -150,13 +150,13 @@ function PaymentsInner() {
           <div className="grid gap-5 lg:grid-cols-2">
             <Card className="space-y-4 p-5">
               <h3 className="font-semibold">Payment provider</h3>
-              <div className="flex items-center gap-3 rounded-xl border bg-surface/60 p-4"><span className="grid h-10 w-10 place-items-center rounded-lg bg-muted"><CreditCard className="h-5 w-5" /></span><div className="min-w-0 flex-1"><div className="text-sm font-medium">Paystack</div><div className="text-xs text-muted-foreground">Planned Nigeria-first provider · not connected in this prototype</div></div><Button size="sm" variant="outline" onClick={() => toast("Provider connection isn't available in the frontend prototype", { description: "In production this would open the provider's secure onboarding." })}>Connect</Button></div>
-              <label className="flex items-center justify-between gap-3 rounded-xl border p-4"><span><span className="block text-sm font-medium">Test mode</span><span className="text-xs text-muted-foreground">All payments are simulated</span></span><Switch checked={pay.testMode} disabled aria-label="Test mode (always on)" /></label>
+              <div className="flex items-center gap-3 rounded-xl border bg-surface/60 p-4"><span className="grid h-10 w-10 place-items-center rounded-lg bg-muted"><CreditCard className="h-5 w-5" /></span><div className="min-w-0 flex-1"><div className="text-sm font-medium">Paystack</div><div className="text-xs text-muted-foreground">Nigeria-first payment provider</div></div><Button size="sm" variant="outline" onClick={() => toast("Provider connection isn't available", { description: "This would open the provider's secure onboarding." })}>Connect</Button></div>
+              <label className="flex items-center justify-between gap-3 rounded-xl border p-4"><span><span className="block text-sm font-medium">Test mode</span><span className="text-xs text-muted-foreground">Payment testing</span></span><Switch checked={pay.testMode} disabled aria-label="Test mode (always on)" /></label>
               <label className="flex items-center justify-between gap-3 rounded-xl border p-4"><span><span className="block text-sm font-medium">Show VAT on checkout</span><span className="text-xs text-muted-foreground">Display tax lines to students</span></span><Switch checked={pay.collectTax} onCheckedChange={(v) => setPay({ ...pay, collectTax: v })} aria-label="Show VAT" /></label>
             </Card>
             <Card className="space-y-4 p-5">
               <h3 className="font-semibold">Payout account</h3>
-              <div><Label htmlFor="bank">Bank</Label><Select value={pay.payoutBank} onValueChange={(v) => setPay({ ...pay, payoutBank: v })}><SelectTrigger id="bank" className="mt-1.5"><SelectValue /></SelectTrigger><SelectContent>{["Sample Bank", "Example Bank Plc", "Demo Microfinance Bank"].map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}</SelectContent></Select></div>
+              <div><Label htmlFor="bank">Bank</Label><Select value={pay.payoutBank} onValueChange={(v) => setPay({ ...pay, payoutBank: v })}><SelectTrigger id="bank" className="mt-1.5"><SelectValue /></SelectTrigger><SelectContent>{["Lumabela Bank", "Example Bank Plc", "Microfinance Bank"].map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}</SelectContent></Select></div>
               <div><Label htmlFor="acct">Account number</Label><Input id="acct" inputMode="numeric" maxLength={10} className="mt-1.5 font-mono" value={pay.payoutAccount} onChange={(e) => setPay({ ...pay, payoutAccount: e.target.value.replace(/\D/g, "") })} />{pay.payoutAccount.length !== 10 && <p className="mt-1 text-xs text-destructive">Account numbers have 10 digits.</p>}</div>
               <p className="text-xs text-muted-foreground">Use placeholder details only. Nothing is verified or sent anywhere.</p>
               <Button disabled={pay.payoutAccount.length !== 10} onClick={() => { mutate((d) => { d.settings.payment = pay; }); toast.success("Payment settings saved locally"); }}>Save settings</Button>
@@ -176,9 +176,9 @@ function PaymentsInner() {
               </dl>
               <div className="mt-5 flex gap-2">
                 {tx.status === "paid" && <Button variant="outline" onClick={() => setRefund(tx)}><RotateCcw /> Simulate refund</Button>}
-                {tx.status === "pending" && <Button onClick={() => { mutate((d) => { const x = d.transactions.find((y) => y.id === tx.id); if (x) x.status = "paid"; }); toast.success("Marked as paid (simulated)"); }}>Mark as paid</Button>}
+                {tx.status === "pending" && <Button onClick={() => { mutate((d) => { const x = d.transactions.find((y) => y.id === tx.id); if (x) x.status = "paid"; }); toast.success("Marked as paid"); }}>Mark as paid</Button>}
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">This is sample data. No payment provider processed this transaction.</p>
+              <p className="mt-4 text-xs text-muted-foreground">No payment provider processed this transaction.</p>
             </>); })()}
         </SheetContent>
       </Sheet>
@@ -190,8 +190,8 @@ function PaymentsInner() {
       </AlertDialog>
       <AlertDialog open={!!planTo} onOpenChange={(o) => !o && setPlanTo(null)}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Switch to the {plans.find((p) => p.id === planTo)?.name} plan?</AlertDialogTitle><AlertDialogDescription>This prototype changes your plan instantly and doesn&apos;t charge anything.</AlertDialogDescription></AlertDialogHeader>
-          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (!planTo) return; const p = plans.find((x) => x.id === planTo)!; mutate((d) => { d.settings.plan = planTo; d.settings.ai.monthlyCredits = p.id === "starter" ? 50 : p.id === "growth" ? 500 : 2000; }); toast.success(`You're now on ${p.name} (prototype)`); setPlanTo(null); }}>Switch plan</AlertDialogAction></AlertDialogFooter>
+          <AlertDialogHeader><AlertDialogTitle>Switch to the {plans.find((p) => p.id === planTo)?.name} plan?</AlertDialogTitle><AlertDialogDescription>This changes your plan instantly and doesn&apos;t charge anything.</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { if (!planTo) return; const p = plans.find((x) => x.id === planTo)!; mutate((d) => { d.settings.plan = planTo; d.settings.ai.monthlyCredits = p.id === "starter" ? 50 : p.id === "growth" ? 500 : 2000; }); toast.success(`You're now on ${p.name}`); setPlanTo(null); }}>Switch plan</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>

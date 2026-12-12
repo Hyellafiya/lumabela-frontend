@@ -153,7 +153,7 @@ export function AcademySite({ academy, courses, teachers, studentCount, preview 
         </div>
       </section>
       <footer className="border-t py-8 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} {academy.name} · Powered by <Link href="/" className="font-medium text-foreground">Lumabela</Link> · Prototype academy page
+        © {new Date().getFullYear()} {academy.name} · Powered by <Link href="/" className="font-medium text-foreground">Lumabela</Link>
       </footer>
     </div>
   );

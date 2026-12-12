@@ -25,7 +25,7 @@ import type { Settings } from "@/types";
 const sections = [
   { id: "profile", label: "Profile", icon: User }, { id: "academy", label: "Academy", icon: Building2 }, { id: "branding", label: "Branding", icon: Palette },
   { id: "appearance", label: "Appearance", icon: Sun }, { id: "notifications", label: "Notifications", icon: Bell }, { id: "preferences", label: "Preferences", icon: Globe2 },
-  { id: "ai", label: "AI usage", icon: Sparkles }, { id: "privacy", label: "Privacy", icon: Shield }, { id: "plan", label: "Plan", icon: CreditCard }, { id: "data", label: "Demo data", icon: Database },
+  { id: "ai", label: "AI usage", icon: Sparkles }, { id: "privacy", label: "Privacy", icon: Shield }, { id: "plan", label: "Plan", icon: CreditCard }, { id: "data", label: "Data", icon: Database },
 ];
 
 function Row({ title, desc, children }: { title: string; desc?: string; children: React.ReactNode }) {
@@ -56,7 +56,7 @@ function SettingsInner() {
 
   return (
     <div>
-      <PageHeader eyebrow="Workspace" title="Settings" description="Manage your profile, academy, preferences and prototype data." />
+      <PageHeader eyebrow="Workspace" title="Settings" description="Manage your profile, academy, preferences and data." />
       <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
         <nav aria-label="Settings sections" className="-mx-1 flex gap-1 overflow-x-auto px-1 scrollbar-none lg:flex-col">
           {sections.map((x) => <button key={x.id} onClick={() => go(x.id)} aria-current={tab === x.id ? "page" : undefined} className={cn("flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors", tab === x.id ? "bg-muted font-medium text-foreground" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground")}><x.icon className="h-4 w-4" />{x.label}</button>)}
@@ -135,9 +135,9 @@ function SettingsInner() {
               </div>
               <div className="mt-4 divide-y">
                 <Row title="Require review before publishing" desc="AI outputs stay as drafts until an educator approves them"><Switch checked={s.ai.reviewBeforePublish} disabled aria-label="Require review (always on)" /></Row>
-                <Row title="Reset usage counter" desc="Prototype helper"><Button size="sm" variant="outline" onClick={() => { setS("ai", { used: 0 }); toast.success("AI usage reset"); }}>Reset</Button></Row>
+                <Row title="Reset usage counter" desc="Usage controls"><Button size="sm" variant="outline" onClick={() => { setS("ai", { used: 0 }); toast.success("AI usage reset"); }}>Reset</Button></Row>
               </div>
-              <p className="mt-3 text-xs text-muted-foreground">Usage reflects simulated generations in this prototype. Credit allowances depend on your plan.</p>
+              <p className="mt-3 text-xs text-muted-foreground">Usage reflects AI generations. Credit allowances depend on your plan.</p>
             </Card>
           )}
           {tab === "privacy" && (
@@ -158,14 +158,14 @@ function SettingsInner() {
           )}
           {tab === "data" && (
             <Card className="space-y-4 p-5 sm:p-6">
-              <p className="text-sm text-muted-foreground">Everything you create in this prototype is stored in your browser&apos;s localStorage. Nothing is sent to a server.</p>
+              <p className="text-sm text-muted-foreground">Everything you create is stored in this browser&apos;s localStorage. Nothing is sent to a server.</p>
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "lumabela-prototype-data.json"; a.click(); toast.success("Data exported"); }}><Download /> Export as JSON</Button>
+                <Button variant="outline" onClick={() => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" })); a.download = "lumabela-data.json"; a.click(); toast.success("Data exported"); }}><Download /> Export as JSON</Button>
                 <AlertDialog>
-                  <AlertDialogTrigger asChild><Button variant="outline" className="text-destructive"><RotateCcw /> Reset demo data</Button></AlertDialogTrigger>
+                  <AlertDialogTrigger asChild><Button variant="outline" className="text-destructive"><RotateCcw /> Reset data</Button></AlertDialogTrigger>
                   <AlertDialogContent>
-                    <AlertDialogHeader><AlertDialogTitle>Reset all demo data?</AlertDialogTitle><AlertDialogDescription>Your courses, students, messages and settings will return to the original sample academy. This can&apos;t be undone.</AlertDialogDescription></AlertDialogHeader>
-                    <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => { reset(); toast.success("Demo data reset"); setTimeout(() => window.location.reload(), 400); }}>Reset data</AlertDialogAction></AlertDialogFooter>
+                    <AlertDialogHeader><AlertDialogTitle>Reset all data?</AlertDialogTitle><AlertDialogDescription>Your courses, students, messages and settings will return to the original academy. This can&apos;t be undone.</AlertDialogDescription></AlertDialogHeader>
+                    <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction className="bg-destructive text-destructive-foreground hover:bg-destructive/90" onClick={() => { reset(); toast.success("Data reset"); setTimeout(() => window.location.reload(), 400); }}>Reset data</AlertDialogAction></AlertDialogFooter>
                   </AlertDialogContent>
                 </AlertDialog>
               </div>

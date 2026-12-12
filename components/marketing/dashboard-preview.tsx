@@ -38,7 +38,7 @@ export function DashboardPreview({ className }: { className?: string }) {
             <div className="rounded-md bg-foreground px-2.5 py-1 text-[0.65rem] font-medium text-background">New course</div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-            {[["Students", "16", "+4 this month"], ["Active courses", "5", "1 draft"], ["Teachers", "5", "1 invited"], ["Revenue", "₦642k", "Sample data"]].map(([l, v, h]) => (
+            {[["Students", "16", "+4 this month"], ["Active courses", "5", "1 draft"], ["Teachers", "5", "1 invited"], ["Revenue", "₦642k", "This month"]].map(([l, v, h]) => (
               <div key={l} className="rounded-lg border bg-background/60 p-2.5">
                 <div className="text-[0.6rem] text-muted-foreground">{l}</div>
                 <div className="mt-1 text-base font-semibold tabular">{v}</div>

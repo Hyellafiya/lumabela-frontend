@@ -24,7 +24,7 @@ export default function ResourcesPage() {
   const list = guides.filter((g) => (cat === "All" || g.c === cat) && (g.t + g.d).toLowerCase().includes(q.toLowerCase()));
   return (
     <>
-      <PageHero eyebrow="Resources" title="Guides for building a better academy" description="Practical playbooks for planning, teaching and growing online. Sample editorial content for the prototype." />
+      <PageHero eyebrow="Resources" title="Guides for building a better academy" description="Practical playbooks for planning, teaching and growing online." />
       <section className="container py-12">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
@@ -48,7 +48,7 @@ export default function ResourcesPage() {
                   <div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="font-medium text-primary">{g.c}</span>·<span>{g.m} min read</span></div>
                   <h3 className="mt-2 font-semibold leading-snug">{g.t}</h3>
                   <p className="mt-1.5 text-sm text-muted-foreground">{g.d}</p>
-                  <Link href="/get-started" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">Try it in the prototype <ArrowUpRight className="h-3.5 w-3.5" /></Link>
+                  <Link href="/get-started" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">Get started <ArrowUpRight className="h-3.5 w-3.5" /></Link>
                 </div>
               </article>
             ))}

@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { PageHeader, SampleBadge, StatCard, FadeIn, StatusBadge, EmptyState } from "@/components/shared/ui-bits";
+import { PageHeader, StatCard, FadeIn, StatusBadge, EmptyState } from "@/components/shared/ui-bits";
 import { PersonAvatar } from "@/components/shared/avatar";
 import { CoverArt } from "@/components/shared/cover-art";
 import { AreaTrend } from "@/components/analytics/charts";
@@ -103,7 +103,6 @@ export default function OverviewPage() {
         <Card className="xl:col-span-2">
           <CardHeader className="flex-row items-start justify-between space-y-0">
             <div><CardTitle>Revenue overview</CardTitle><CardDescription>Paid course transactions, last 6 months</CardDescription></div>
-            <SampleBadge />
           </CardHeader>
           <CardContent>
             <AreaTrend data={months} x="month" series={[{ key: "revenue", name: "Revenue" }]} format={(v) => `₦${v.toLocaleString()}`} yFormat={(v) => `₦${compactNumber(v)}`} />

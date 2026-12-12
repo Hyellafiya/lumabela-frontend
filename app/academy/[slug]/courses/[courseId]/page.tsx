@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Check, Clock, FileText, PlayCircle, BarChart3 } from "lucide-react";
-import { AcademyNotFound, PrototypeRibbon, useAcademyFromSlug } from "@/components/academy/academy-gate";
+import { AcademyNotFound, useAcademyFromSlug } from "@/components/academy/academy-gate";
 import { LoadingScreen } from "@/components/shared/ui-bits";
 import { CoverArt } from "@/components/shared/cover-art";
 import { PersonAvatar } from "@/components/shared/avatar";
@@ -21,7 +21,6 @@ export default function PublicCoursePage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <PrototypeRibbon />
       <header className="border-b">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Link href={`/academy/${a.slug}`} className="flex items-center gap-2 text-sm font-medium"><ArrowLeft className="h-4 w-4" /> {a.name}</Link>

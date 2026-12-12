@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -6,12 +6,6 @@ import { Providers } from "./providers";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 const display = Instrument_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
-
-export const metadata: Metadata = {
-  title: { default: "Lumabela — The operating system for online academies", template: "%s · Lumabela" },
-  description: "Create, manage and grow your online academy. Courses, students, educators, payments and AI-powered learning tools in one place.",
-  icons: { icon: "/favicon.svg" },
-};
 
 export const viewport: Viewport = {
   width: "device-width",

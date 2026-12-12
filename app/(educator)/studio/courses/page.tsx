@@ -130,7 +130,7 @@ function CoursesInner() {
       <CourseFormDialog open={creating} onOpenChange={setCreating} />
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Delete this course?</AlertDialogTitle><AlertDialogDescription>“{toDelete?.title}” and its enrolments will be removed from this prototype. This can&apos;t be undone (except by resetting demo data).</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogHeader><AlertDialogTitle>Delete this course?</AlertDialogTitle><AlertDialogDescription>“{toDelete?.title}” and its enrolments will be removed. This can&apos;t be undone.</AlertDialogDescription></AlertDialogHeader>
           <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={remove} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Delete course</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

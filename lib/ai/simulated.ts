@@ -27,7 +27,7 @@ const stems = [
 ];
 
 export const simulatedProvider: AiProvider = {
-  name: "Lumabela simulated assistant",
+  name: "Lumabela assistant",
   simulated: true,
 
   async generateQuiz({ topic, level, count, difficulty }: QuizRequest, signal) {

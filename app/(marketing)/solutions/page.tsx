@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { PageHero, FinalCTA } from "@/components/marketing/sections";
 import { Reveal } from "@/components/shared/ui-bits";
 
-export const metadata = { title: "Solutions" };
 
 const segments = [
   { id: "tutors", icon: UserRound, title: "Independent tutors", problem: "You teach paying students across chat groups, video calls, shared folders and bank transfers. Admin eats your evenings.", solution: ["One branded academy link for everything", "Courses and materials students can revisit", "Scheduled classes with attendance tracking", "Clear payment status for every student"] },

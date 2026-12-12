@@ -71,7 +71,7 @@ function GetStartedInner() {
       const owner = d.teachers.find((t) => t.role === "owner");
       if (owner) { owner.name = f.name.trim(); owner.email = f.email.trim(); }
     });
-    toast.success("Your demo workspace is ready", { description: "Sample courses and students are included so you can explore." });
+    toast.success("Your workspace is ready", { description: "Courses and students are included so you can explore." });
     router.push("/studio/academy?welcome=1");
   };
 
@@ -99,7 +99,7 @@ function GetStartedInner() {
               <div className="space-y-4">
                 <div><Label htmlFor="n">Full name</Label><Input id="n" className="mt-1.5" value={f.name} onChange={(e) => set("name", e.target.value)} placeholder="Amara Okafor" autoComplete="name" /><FieldError message={errors.name} /></div>
                 <div><Label htmlFor="e">Work email</Label><Input id="e" type="email" className="mt-1.5" value={f.email} onChange={(e) => set("email", e.target.value)} placeholder="you@youracademy.com" autoComplete="email" /><FieldError message={errors.email} /></div>
-                <div><Label htmlFor="p">Password</Label><Input id="p" type="password" className="mt-1.5" value={f.password} onChange={(e) => set("password", e.target.value)} autoComplete="new-password" /><FieldError message={errors.password} /><p className="mt-1 text-xs text-muted-foreground">Demo only — your password is never stored.</p></div>
+                <div><Label htmlFor="p">Password</Label><Input id="p" type="password" className="mt-1.5" value={f.password} onChange={(e) => set("password", e.target.value)} autoComplete="new-password" /><FieldError message={errors.password} /><p className="mt-1 text-xs text-muted-foreground">Your password is never stored.</p></div>
               </div>
             )}
             {step === 1 && (

@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, CalendarDays, ClipboardList, FlaskConical, Home, ListChecks, LogOut, Menu, MessageSquare, MoreHorizontal, LayoutDashboard, TrendingUp, User, ExternalLink } from "lucide-react";
+import { BookOpen, CalendarDays, ClipboardList, Home, ListChecks, LogOut, Menu, MessageSquare, MoreHorizontal, LayoutDashboard, TrendingUp, User, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -69,7 +69,7 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
         <DropdownMenuItem onClick={() => router.push(`/academy/${state.academy.slug}`)}><ExternalLink className="mr-2 h-4 w-4" /> Browse academy courses</DropdownMenuItem>
         <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = "educator"; }); router.push("/studio"); }}><LayoutDashboard className="mr-2 h-4 w-4" /> Switch to educator studio</DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = null; }); router.push("/"); }}><LogOut className="mr-2 h-4 w-4" /> Exit demo</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = null; }); router.push("/"); }}><LogOut className="mr-2 h-4 w-4" /> Sign out</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -89,7 +89,6 @@ export function StudentShell({ children }: { children: React.ReactNode }) {
               <n.icon className={cn("h-[1.05rem] w-[1.05rem]", a && "text-primary")} /><span className="flex-1">{n.label}</span>{b > 0 && <span className="rounded-full bg-foreground px-1.5 text-[0.65rem] font-medium leading-4 text-background tabular">{b}</span>}
             </Link>); })}
         </nav>
-        <div className="rounded-xl border border-dashed border-warning/40 bg-warning-soft/60 p-3 text-[0.72rem] leading-relaxed text-warning"><div className="mb-0.5 flex items-center gap-1.5 font-semibold"><FlaskConical className="h-3.5 w-3.5" /> Prototype portal</div>Viewing as a sample student. Progress saves in this browser.</div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur-xl sm:px-6">

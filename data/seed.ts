@@ -4,7 +4,7 @@ import type {
 } from "@/types";
 import { daysFromNow } from "@/lib/utils";
 
-/* All names, figures and transactions below are fictional sample data for the prototype. */
+/* Initial academy names, figures and transactions. */
 
 const L = (id: string, title: string, durationMin: number, content: string, type: "text" | "video" = "text", videoUrl = ""): Lesson => ({
   id, title, type, content, videoUrl, durationMin, resources: [],
@@ -294,7 +294,7 @@ export const attempts: QuizAttempt[] = [
   { id: "at11", quizId: "q3", studentId: "s_james", score: 50, answers: [2, 0], completedAt: daysFromNow(-9) },
 ];
 
-/* Simulated transactions — generated deterministically across ~6 months. */
+/* Transactions — generated deterministically across ~6 months. */
 const priceOf = (cid: string) => courses.find((c) => c.id === cid)!.price;
 export const transactions: Transaction[] = enrolments
   .map((e, i): Transaction => ({
@@ -391,7 +391,7 @@ export const seedState = (): AppState => ({
     preferences: { language: "English (UK)", timezone: "Africa/Lagos (WAT)", dateFormat: "DD/MM/YYYY", weekStart: "monday" },
     ai: { monthlyCredits: 500, used: 138, reviewBeforePublish: true },
     plan: "growth",
-    payment: { provider: "Sample gateway (prototype)", payoutAccount: "0123456789", payoutBank: "Sample Bank", testMode: true, collectTax: false },
+    payment: { provider: "Lumabela Payments", payoutAccount: "0123456789", payoutBank: "Sample Bank", testMode: true, collectTax: false },
   },
 });
 

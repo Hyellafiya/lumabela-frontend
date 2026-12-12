@@ -1,4 +1,4 @@
-// Lumabela domain model — frontend prototype.
+// Lumabela domain model.
 // Shapes mirror the blueprint's logical schema so a real backend can replace local state later.
 
 export type ID = string;
