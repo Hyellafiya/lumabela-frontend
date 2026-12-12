@@ -1,51 +1,32 @@
 "use client";
 
-import * as React from "react";
 import Link from "next/link";
-import { BookOpen, Compass, PlayCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CoverArt } from "@/components/shared/cover-art";
-import { EmptyState, PageHeader, ProgressBar } from "@/components/shared/ui-bits";
-import { useStudent } from "@/lib/student";
-import { courseMinutes, formatMinutes, lessonCount } from "@/lib/selectors";
+import { BookOpen } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { EmptyState, PageHeader, StatusBadge } from "@/components/shared/ui-bits";
+import { useStore } from "@/lib/store";
 
-export default function MyCourses() {
-  const { state, courses } = useStudent();
-  const [tab, setTab] = React.useState("all");
-  const list = courses.filter((c) => (tab === "all" ? true : tab === "done" ? c.progress === 100 : c.progress < 100));
-  const others = state.courses.filter((c) => c.status === "published" && !courses.some((x) => x.course.id === c.id));
+export default function StudentCoursesPage() {
+  const { enrolments } = useStore();
   return (
-    <div className="space-y-6">
-      <PageHeader title="My courses" description="Everything you're enrolled in, with your progress." actions={<Button asChild variant="outline"><Link href={`/academy/${state.academy.slug}`}><Compass /> Browse academy</Link></Button>} />
-      <Tabs value={tab} onValueChange={setTab}><TabsList><TabsTrigger value="all">All ({courses.length})</TabsTrigger><TabsTrigger value="progress">In progress</TabsTrigger><TabsTrigger value="done">Completed</TabsTrigger></TabsList></Tabs>
-      {list.length === 0 ? <EmptyState icon={BookOpen} title="Nothing here yet" description={tab === "done" ? "Finish every lesson in a course to see it here." : "Enrol in a course to start learning."} /> : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {list.map(({ course, progress, enrolment }) => { const t = state.teachers.find((x) => x.id === course.instructorId); return (
-            <article key={course.id} className="flex flex-col overflow-hidden rounded-xl border bg-card">
-              <CoverArt preset={course.coverPreset} image={course.cover} title={course.title} className="aspect-[16/8] h-auto" />
-              <div className="flex flex-1 flex-col p-4">
-                <h2 className="font-medium leading-snug">{course.title}</h2>
-                <p className="mt-1 text-xs text-muted-foreground">{t?.name} · {lessonCount(course)} lessons · {formatMinutes(courseMinutes(course))}</p>
-                <div className="mt-4 flex items-center gap-2"><ProgressBar value={progress} className="flex-1" tone={progress === 100 ? "lumen" : "primary"} /><span className="text-xs tabular text-muted-foreground">{progress}%</span></div>
-                <Button asChild className="mt-4 w-full" variant={progress === 100 ? "outline" : "default"}><Link href={`/learn/courses/${course.id}${enrolment.lastLessonId ? `?lesson=${enrolment.lastLessonId}` : ""}`}><PlayCircle /> {progress === 0 ? "Start course" : progress === 100 ? "Review course" : "Continue"}</Link></Button>
-              </div>
-            </article>); })}
+    <div>
+      <PageHeader eyebrow="Learning" title="My courses" description="Courses you have enrolled in." />
+      {enrolments.length === 0 ? (
+        <EmptyState icon={BookOpen} title="No courses yet" description="Browse a published academy to enrol in a course." action={<ButtonLink />} />
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {enrolments.map((enrolment) => (
+            <Card key={enrolment.id} className="p-5">
+              <div className="flex items-start justify-between gap-3"><h2 className="font-semibold">Course {enrolment.course_id}</h2><StatusBadge status={enrolment.status} /></div>
+              {enrolment.payment_reference && <p className="mt-2 text-sm text-muted-foreground">Payment reference: <span className="font-mono">{enrolment.payment_reference}</span></p>}
+            </Card>
+          ))}
         </div>
-      )}
-      {others.length > 0 && (
-        <section className="space-y-3 pt-4">
-          <h2 className="font-semibold">More from {state.academy.name}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {others.slice(0, 3).map((c) => (
-              <Link key={c.id} href={`/academy/${state.academy.slug}/courses/${c.id}`} className="flex items-center gap-3 rounded-xl border bg-card p-3 hover:shadow-soft">
-                <CoverArt preset={c.coverPreset} image={c.cover} className="h-14 w-20 shrink-0 rounded-lg" />
-                <span className="min-w-0"><span className="line-clamp-1 text-sm font-medium">{c.title}</span><span className="text-xs text-muted-foreground">{c.level} · {lessonCount(c)} lessons</span></span>
-              </Link>
-            ))}
-          </div>
-        </section>
       )}
     </div>
   );
+}
+
+function ButtonLink() {
+  return <Link href="/" className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground">Browse academies</Link>;
 }

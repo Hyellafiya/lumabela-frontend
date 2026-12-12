@@ -2,10 +2,9 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 
 const cols = [
-  { title: "Product", links: [["Academy builder", "/product#builder"], ["Courses", "/product#courses"], ["AI Studio", "/product#ai"], ["Payments", "/product#payments"], ["Analytics", "/product#analytics"]] },
-  { title: "Solutions", links: [["Independent tutors", "/solutions#tutors"], ["Online academies", "/solutions#academies"], ["Coaching centres", "/solutions#centres"], ["Training organisations", "/solutions#training"]] },
-  { title: "Resources", links: [["Guides", "/resources"], ["For educators", "/educators"], ["Pricing", "/pricing"], ["Academy", "/academy/brightpath"]] },
-  { title: "Get started", links: [["Educator studio", "/get-started"], ["Student portal", "/sign-in?role=student"], ["Sign in", "/sign-in"]] },
+  { title: "Product", links: [["Academy", "/product"], ["Courses", "/product"], ["Materials", "/product"], ["Enrolments", "/product"]] },
+  { title: "Solutions", links: [["Independent tutors", "/solutions"], ["Online academies", "/solutions"], ["Coaching organisations", "/solutions"]] },
+  { title: "Account", links: [["Create academy", "/get-started"], ["Sign in", "/sign-in"], ["Pricing", "/pricing"]] },
 ];
 
 export function MarketingFooter() {

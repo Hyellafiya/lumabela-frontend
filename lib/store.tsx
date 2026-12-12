@@ -1,46 +1,93 @@
 "use client";
 
 import * as React from "react";
-import { produce, type Draft } from "immer";
-import type { AppState } from "@/types";
-import { seedState } from "@/data/seed";
-import { storage } from "@/lib/storage";
-
-type Mutator = (draft: Draft<AppState>) => void;
+import type { Academy, Course, Enrolment, Profile } from "@/types";
+import { api } from "@/lib/api";
+import { getSupabaseBrowserClient } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
 
 interface StoreValue {
-  state: AppState;
+  user: User | null;
+  profile: Profile | null;
+  academy: Academy | null;
+  courses: Course[];
+  enrolments: Enrolment[];
   hydrated: boolean;
-  mutate: (fn: Mutator) => void;
-  reset: () => void;
+  refresh: () => Promise<void>;
+  signOut: () => Promise<void>;
 }
 
 const StoreContext = React.createContext<StoreValue | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = React.useState<AppState>(() => seedState());
+  const [user, setUser] = React.useState<User | null>(null);
+  const [profile, setProfile] = React.useState<Profile | null>(null);
+  const [academy, setAcademy] = React.useState<Academy | null>(null);
+  const [courses, setCourses] = React.useState<Course[]>([]);
+  const [enrolments, setEnrolments] = React.useState<Enrolment[]>([]);
   const [hydrated, setHydrated] = React.useState(false);
 
-  React.useEffect(() => {
-    const saved = storage.load<AppState>();
-    if (saved && saved.version === 1) {
-      // Merge so newly added keys in future versions fall back to seed values.
-      setState({ ...seedState(), ...saved });
+  const refresh = React.useCallback(async () => {
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+    const { data } = await supabase.auth.getSession();
+    const sessionUser = data.session?.user ?? null;
+    setUser(sessionUser);
+    setProfile(sessionUser ? {
+      id: sessionUser.id,
+      email: sessionUser.email,
+      full_name: String(sessionUser.user_metadata?.full_name ?? ""),
+      avatar_url: sessionUser.user_metadata?.avatar_url ?? null,
+    } : null);
+    if (!sessionUser) {
+      setAcademy(null);
+      setCourses([]);
+      setEnrolments([]);
+      return;
     }
-    setHydrated(true);
+    try {
+      const [ownedAcademy, ownedCourses, myEnrolments] = await Promise.all([
+        api<Academy>("/academies/me").catch((error) => error.status === 404 ? null : Promise.reject(error)),
+        api<Course[]>("/courses/mine").catch((error) => error.status === 404 ? [] : Promise.reject(error)),
+        api<Enrolment[]>("/enrolments/me").catch(() => []),
+      ]);
+      setAcademy(ownedAcademy);
+      setCourses(ownedCourses);
+      setEnrolments(myEnrolments);
+    } catch {
+      setAcademy(null);
+      setCourses([]);
+      setEnrolments([]);
+    }
   }, []);
 
   React.useEffect(() => {
-    if (hydrated) storage.save(state);
-  }, [state, hydrated]);
+    let active = true;
+    refresh().finally(() => { if (active) setHydrated(true); });
+    const supabase = getSupabaseBrowserClient();
+    const subscription = supabase?.auth.onAuthStateChange(() => {
+      refresh();
+    }).data.subscription;
+    return () => {
+      active = false;
+      subscription?.unsubscribe();
+    };
+  }, [refresh]);
 
-  const mutate = React.useCallback((fn: Mutator) => setState((s) => produce(s, fn)), []);
-  const reset = React.useCallback(() => {
-    storage.clear();
-    setState((s) => ({ ...seedState(), session: s.session }));
+  const signOut = React.useCallback(async () => {
+    const supabase = getSupabaseBrowserClient();
+    await supabase?.auth.signOut();
+    setUser(null);
+    setProfile(null);
+    setAcademy(null);
+    setCourses([]);
+    setEnrolments([]);
   }, []);
 
-  const value = React.useMemo(() => ({ state, hydrated, mutate, reset }), [state, hydrated, mutate, reset]);
+  const value = React.useMemo(
+    () => ({ user, profile, academy, courses, enrolments, hydrated, refresh, signOut }),
+    [user, profile, academy, courses, enrolments, hydrated, refresh, signOut],
+  );
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
