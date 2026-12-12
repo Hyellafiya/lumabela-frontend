@@ -14,9 +14,7 @@ export const marketingLinks = [
   { href: "/", label: "Home" },
   { href: "/product", label: "Product" },
   { href: "/solutions", label: "Solutions" },
-  { href: "/educators", label: "For Educators" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/resources", label: "Resources" },
 ];
 
 export function MarketingNav() {

@@ -6,6 +6,9 @@
    Deep evergreen ink as the primary, a warm lumen amber reserved for highlights. */
 @layer base {
   :root {
+    --font-sans: ui-sans-serif;
+    --font-mono: ui-monospace;
+    --font-display: ui-serif;
     --background: 40 23% 98%;
     --foreground: 222 28% 11%;
     --surface: 40 20% 96%;

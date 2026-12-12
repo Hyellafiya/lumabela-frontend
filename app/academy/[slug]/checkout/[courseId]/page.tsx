@@ -2,154 +2,84 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Building2, CheckCircle2, CreditCard, Loader2, Lock, Smartphone, XCircle } from "lucide-react";
+import { useParams } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { AcademyNotFound, useAcademyFromSlug } from "@/components/academy/academy-gate";
-import { FieldError, LoadingScreen } from "@/components/shared/ui-bits";
-import { CoverArt } from "@/components/shared/cover-art";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn, formatMoney, sleep, uid } from "@/lib/utils";
-import type { Transaction } from "@/types";
-
-type Method = Transaction["method"];
-type Phase = "form" | "processing" | "success" | "failed";
+import { Card } from "@/components/ui/card";
+import { LoadingScreen } from "@/components/shared/ui-bits";
+import { api } from "@/lib/api";
+import { formatMoney } from "@/lib/utils";
+import type { Academy, BankDetails, Enrolment, Course } from "@/types";
 
 export default function CheckoutPage() {
-  const { state, hydrated, match, slug, courseId, mutate } = useAcademyFromSlug();
-  const router = useRouter();
-  const student = state.students.find((s) => s.id === state.session.studentId);
-  const [name, setName] = React.useState("");
-  const [email, setEmail] = React.useState("");
-  const [method, setMethod] = React.useState<Method>("card");
-  const [outcome, setOutcome] = React.useState<"success" | "failure">("success");
-  const [phase, setPhase] = React.useState<Phase>("form");
-  const [ref, setRef] = React.useState("");
-  const [errors, setErrors] = React.useState<Record<string, string>>({});
+  const params = useParams<{ slug: string; courseId: string }>();
+  const [academy, setAcademy] = React.useState<Academy | null>(null);
+  const [course, setCourse] = React.useState<Course | null>(null);
+  const [loading, setLoading] = React.useState(true);
+  const [submitting, setSubmitting] = React.useState(false);
+  const [result, setResult] = React.useState<{ enrolment: Enrolment; bank_details: BankDetails | null } | null>(null);
 
-  React.useEffect(() => { if (student) { setName(student.name); setEmail(student.email); } }, [student]);
+  React.useEffect(() => {
+    api<Academy>(`/academies/${params.slug}`, {}, false)
+      .then((result) => {
+        setAcademy(result);
+        setCourse(result.courses?.find((item) => item.id === params.courseId) ?? null);
+      })
+      .catch(() => setAcademy(null))
+      .finally(() => setLoading(false));
+  }, [params.slug, params.courseId]);
 
-  if (!hydrated) return <LoadingScreen />;
-  const course = state.courses.find((c) => c.id === courseId && c.status === "published");
-  if (!match || !course) return <AcademyNotFound slug={slug} state={state} />;
-  const a = state.academy;
-  const free = course.price === 0;
-  const already = state.enrolments.some((e) => e.courseId === course.id && e.studentId === state.session.studentId);
-
-  const pay = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const er: Record<string, string> = {};
-    if (name.trim().length < 2) er.name = "Enter your full name.";
-    if (!/^\S+@\S+\.\S+$/.test(email)) er.email = "Enter a valid email address.";
-    setErrors(er);
-    if (Object.keys(er).length) return;
-    setPhase("processing");
-    await sleep(1600);
-    const reference = `LMB-SAMPLE-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    setRef(reference);
-    const ok = free || outcome === "success";
-    mutate((d) => {
-      const sid = d.session.studentId;
-      if (!free) d.transactions.unshift({ id: uid("tx"), studentId: sid, courseId: course.id, amount: course.price, currency: a.currency, status: ok ? "paid" : "failed", method, reference, createdAt: new Date().toISOString() });
-      if (ok && !d.enrolments.some((x) => x.courseId === course.id && x.studentId === sid)) {
-        d.enrolments.push({ id: uid("en"), studentId: sid, courseId: course.id, enrolledAt: new Date().toISOString(), status: "active", completedLessonIds: [] });
-        const sname = d.students.find((s) => s.id === sid)?.name ?? name;
-        d.activities.unshift({ id: uid("act"), kind: "enrolment", text: `${sname} enrolled in ${course.title}`, at: new Date().toISOString() });
-        d.notifications.unshift({ id: uid("n"), audience: "educator", kind: "payment", title: free ? "New free enrolment" : "Sample payment received", body: `${sname} · ${course.title}`, at: new Date().toISOString(), read: false, href: "/studio/payments" });
-      }
-    });
-    setPhase(ok ? "success" : "failed");
-    if (ok) toast.success("Enrolment confirmed"); else toast.error("Payment failed");
+  const enrol = async () => {
+    if (!course) return;
+    setSubmitting(true);
+    try {
+      const response = await api<{ enrolment: Enrolment; bank_details: BankDetails | null }>(`/courses/${course.id}/enrol`, { method: "POST" });
+      setResult(response);
+      toast.success(response.enrolment.status === "active" ? "Enrolment confirmed" : "Enrolment request created");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not enrol.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
+  if (loading) return <LoadingScreen />;
+  if (!academy || !course) return <main className="container py-12"><h1 className="text-2xl font-semibold">Course not found</h1></main>;
+
   return (
-    <div className="min-h-dvh bg-surface/40">
-      <header className="border-b bg-background">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5">
-          <Link href={`/academy/${a.slug}/courses/${course.id}`} className="flex items-center gap-2 text-sm font-medium"><ArrowLeft className="h-4 w-4" /> Back to course</Link>
-          <span className="flex items-center gap-1.5 text-xs text-muted-foreground"><Lock className="h-3.5 w-3.5" /> Secure checkout</span>
-        </div>
-      </header>
-      <main className="mx-auto grid max-w-4xl gap-6 px-5 py-8 md:grid-cols-[1fr_320px]">
-        <section className="rounded-2xl border bg-card p-6 shadow-xs">
-          {phase === "form" || phase === "processing" ? (
-            already ? (
-              <div className="py-10 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-success" />
-                <h1 className="mt-3 text-lg font-semibold">You&apos;re already enrolled</h1>
-                <Button className="mt-5" onClick={() => router.push(`/learn/courses/${course.id}`)}>Go to course</Button>
-              </div>
-            ) : (
-              <form onSubmit={pay} noValidate className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h1 className="text-lg font-semibold">{free ? "Confirm your enrolment" : "Checkout"}</h1>
-                </div>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div><Label htmlFor="n">Full name</Label><Input id="n" className="mt-1.5" value={name} onChange={(e) => setName(e.target.value)} /><FieldError message={errors.name} /></div>
-                  <div><Label htmlFor="e">Email</Label><Input id="e" type="email" className="mt-1.5" value={email} onChange={(e) => setEmail(e.target.value)} /><FieldError message={errors.email} /></div>
-                </div>
-                {!free && (
-                  <>
-                    <div>
-                      <Label>Payment method</Label>
-                      <div role="radiogroup" className="mt-2 grid gap-2 sm:grid-cols-3">
-                        {([["card", "Card", CreditCard], ["bank_transfer", "Bank transfer", Building2], ["ussd", "USSD", Smartphone]] as const).map(([v, l, I]) => (
-                          <button key={v} type="button" role="radio" aria-checked={method === v} onClick={() => setMethod(v)} className={cn("flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2.5 text-sm", method === v && "border-primary bg-primary-soft/40 ring-1 ring-primary")}><I className="h-4 w-4" /> {l}</button>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="rounded-xl border border-dashed bg-surface/60 p-4 text-sm text-muted-foreground">
-                      {method === "card" && "A secure hosted card form from the payment provider would appear here. No card details are collected."}
-                      {method === "bank_transfer" && "In production, a one-time virtual account number would be generated for this transfer. Nothing is generated here."}
-                      {method === "ussd" && "A USSD code for your bank would be shown here."}
-                    </div>
-                    <div>
-                      <Label>Payment outcome</Label>
-                      <div className="mt-2 flex gap-2">
-                        {(["success", "failure"] as const).map((o) => (
-                          <button key={o} type="button" aria-pressed={outcome === o} onClick={() => setOutcome(o)} className={cn("rounded-full border px-3 py-1 text-xs capitalize", outcome === o && "border-foreground bg-foreground text-background")}>{o}</button>
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-                <Button type="submit" size="lg" className="w-full" disabled={phase === "processing"}>
-                  {phase === "processing" ? <><Loader2 className="animate-spin" /> Processing payment…</> : free ? "Confirm enrolment" : `Pay ${formatMoney(course.price, a.currency)}`}
-                </Button>
-              </form>
-            )
-          ) : phase === "success" ? (
-            <div className="py-8 text-center">
-              <CheckCircle2 className="mx-auto h-12 w-12 text-success" />
-              <h1 className="mt-4 text-xl font-semibold">You&apos;re enrolled!</h1>
-              <p className="mt-2 text-sm text-muted-foreground">{free ? "Your free enrolment is confirmed." : <>Sample payment reference <span className="font-mono">{ref}</span>. No money was charged.</>}</p>
-              <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
-                <Button asChild><Link href={`/learn/courses/${course.id}`}>Start learning</Link></Button>
-                <Button asChild variant="outline"><Link href={`/academy/${a.slug}`}>Back to academy</Link></Button>
-              </div>
-            </div>
+    <main className="container max-w-2xl py-12">
+      <h1 className="text-2xl font-semibold">{course.title}</h1>
+      {result ? (
+        <Card className="mt-6 p-6">
+          {result.enrolment.status === "active" ? (
+            <>
+              <h2 className="font-semibold">Enrolment confirmed</h2>
+              <p className="mt-2 text-sm text-muted-foreground">This course is now active in your account.</p>
+            </>
           ) : (
-            <div className="py-8 text-center">
-              <XCircle className="mx-auto h-12 w-12 text-destructive" />
-              <h1 className="mt-4 text-xl font-semibold">Payment didn&apos;t go through</h1>
-              <p className="mt-2 text-sm text-muted-foreground">Payment failed (reference <span className="font-mono">{ref}</span>). It appears as a failed transaction in the educator&apos;s Payments page.</p>
-              <Button className="mt-6" onClick={() => setPhase("form")}>Try again</Button>
-            </div>
+            <>
+              <h2 className="font-semibold">Pending bank transfer</h2>
+              {result.bank_details ? (
+                <dl className="mt-4 divide-y rounded-lg border text-sm">
+                  <div className="flex justify-between gap-4 px-4 py-3"><dt className="text-muted-foreground">Bank</dt><dd>{result.bank_details.bank_name}</dd></div>
+                  <div className="flex justify-between gap-4 px-4 py-3"><dt className="text-muted-foreground">Account number</dt><dd className="font-mono">{result.bank_details.account_number}</dd></div>
+                  <div className="flex justify-between gap-4 px-4 py-3"><dt className="text-muted-foreground">Account name</dt><dd>{result.bank_details.account_name}</dd></div>
+                  <div className="flex justify-between gap-4 px-4 py-3"><dt className="text-muted-foreground">Amount</dt><dd>{formatMoney(course.price_minor, course.currency)}</dd></div>
+                  <div className="flex justify-between gap-4 px-4 py-3"><dt className="text-muted-foreground">Reference</dt><dd className="font-mono">{result.enrolment.payment_reference}</dd></div>
+                </dl>
+              ) : <p className="mt-3 text-sm text-muted-foreground">The educator has not configured bank details yet.</p>}
+              <Button className="mt-5" variant="outline" onClick={async () => { try { await api(`/enrolments/${result.enrolment.id}/claim-payment`, { method: "POST" }); toast.success("Payment marked for verification"); } catch (error) { toast.error(error instanceof Error ? error.message : "Could not update payment claim."); } }}>I made the transfer</Button>
+            </>
           )}
-        </section>
-        <aside className="h-fit overflow-hidden rounded-2xl border bg-card shadow-xs">
-          <div className="aspect-video"><CoverArt preset={course.coverPreset} image={course.cover} title={course.title} /></div>
-          <div className="space-y-3 p-5 text-sm">
-            <div className="font-semibold">{course.title}</div>
-            <div className="flex justify-between text-muted-foreground"><span>Course price</span><span className="tabular">{free ? "Free" : formatMoney(course.price, a.currency)}</span></div>
-            <div className="flex justify-between text-muted-foreground"><span>Fees</span><span className="tabular">{formatMoney(0, a.currency)}</span></div>
-            <div className="flex justify-between border-t pt-3 font-semibold"><span>Total</span><span className="tabular">{free ? "Free" : formatMoney(course.price, a.currency)}</span></div>
-            <p className="text-xs text-muted-foreground">Sold by {a.name}.</p>
-          </div>
-        </aside>
-      </main>
-    </div>
+        </Card>
+      ) : (
+        <Card className="mt-6 flex items-center justify-between p-6">
+          <div><p className="text-sm text-muted-foreground">Price</p><p className="mt-1 font-semibold">{course.price_minor === 0 ? "Free" : formatMoney(course.price_minor, course.currency)}</p></div>
+          <Button onClick={enrol} disabled={submitting}>{submitting ? <Loader2 className="animate-spin" /> : null} Enrol</Button>
+        </Card>
+      )}
+      <Link href={`/academy/${params.slug}/courses/${course.id}`} className="mt-5 inline-block text-sm text-muted-foreground hover:text-foreground">Back to course</Link>
+    </main>
   );
 }
