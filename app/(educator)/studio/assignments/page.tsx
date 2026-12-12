@@ -13,7 +13,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { EmptyState, FieldError, PageHeader, ProgressBar, SimulatedAiBadge, StatCard, StatusBadge } from "@/components/shared/ui-bits";
+import { EmptyState, FieldError, PageHeader, ProgressBar, StatCard, StatusBadge } from "@/components/shared/ui-bits";
 import { PersonAvatar } from "@/components/shared/avatar";
 import { useStore } from "@/lib/store";
 import { ai } from "@/lib/ai";
@@ -115,7 +115,7 @@ function Review({ sub, onDone }: { sub: Submission; onDone: () => void }) {
       <FieldError message={err} />
       <div>
         <div className="flex items-center justify-between"><Label htmlFor="fb">Feedback</Label><Button type="button" size="sm" variant="ghost" onClick={draft} disabled={drafting}>{drafting ? <Loader2 className="animate-spin" /> : <Sparkles />} Draft with AI</Button></div>
-        {aiDraft && <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground"><SimulatedAiBadge /> Review and edit before saving.</div>}
+        {aiDraft && <div className="mt-1.5 text-xs text-muted-foreground">Review and edit before saving.</div>}
         <Textarea id="fb" rows={7} className="mt-1.5" value={feedback} onChange={(e) => setFeedback(e.target.value)} placeholder="What went well, and what should they work on next?" />
       </div>
       <div className="flex justify-end gap-2"><Button variant="ghost" onClick={onDone}>Cancel</Button><Button onClick={save}><CheckCircle2 /> {sub.status === "graded" ? "Update grade" : "Save grade & feedback"}</Button></div>
@@ -204,7 +204,7 @@ function AssignmentsInner() {
                     </ul>
                     {(() => { const submitted = new Set(subsFor(cur.id).map((s) => s.studentId)); const missing = state.enrolments.filter((e) => e.courseId === cur.courseId && !submitted.has(e.studentId)); return missing.length > 0 && (
                       <div className="mt-4"><h3 className="mb-2 text-sm font-semibold text-muted-foreground">Not yet submitted ({missing.length})</h3><div className="flex flex-wrap gap-1.5">{missing.map((e) => <span key={e.id} className="rounded-full bg-muted px-2.5 py-1 text-xs">{state.students.find((s) => s.id === e.studentId)?.name}</span>)}</div>
-                        <Button size="sm" variant="outline" className="mt-3" onClick={() => toast.success(`Reminder queued for ${missing.length} students`, { description: "Simulated — no messages were sent." })}>Send reminder</Button></div>); })()}
+                        <Button size="sm" variant="outline" className="mt-3" onClick={() => toast.success(`Reminder queued for ${missing.length} students`, { description: "No messages were sent." })}>Send reminder</Button></div>); })()}
                   </>
                 )}
               </div>

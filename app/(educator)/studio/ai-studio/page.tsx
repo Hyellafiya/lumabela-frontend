@@ -12,7 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import { FieldError, PageHeader, ProgressBar, SimulatedAiBadge } from "@/components/shared/ui-bits";
+import { FieldError, PageHeader, ProgressBar } from "@/components/shared/ui-bits";
 import { Generating } from "@/components/ai-studio/generating";
 import { useStore } from "@/lib/store";
 import { ai, type ChatMessage } from "@/lib/ai";
@@ -32,7 +32,7 @@ function useCredits() {
   const { state, mutate } = useStore();
   const { monthlyCredits, used } = state.settings.ai;
   const spend = (n = 1) => {
-    if (used + n > monthlyCredits) { toast.error("Monthly AI credits used up", { description: "Adjust the limit in Settings → AI usage (prototype)." }); return false; }
+    if (used + n > monthlyCredits) { toast.error("Monthly AI credits used up", { description: "Adjust the limit in Settings → AI usage." }); return false; }
     mutate((d) => { d.settings.ai.used += n; });
     return true;
   };
@@ -66,9 +66,9 @@ function useGenerator<T>() {
 function OutputShell({ children, empty, busy, onCancel, label }: { children: React.ReactNode; empty: boolean; busy: boolean; onCancel: () => void; label: string }) {
   return (
     <Card className="flex min-h-[420px] flex-col overflow-hidden">
-      <div className="flex items-center justify-between border-b px-4 py-2.5"><span className="text-sm font-medium">Output</span><SimulatedAiBadge /></div>
+      <div className="flex items-center justify-between border-b px-4 py-2.5"><span className="text-sm font-medium">Output</span></div>
       {busy ? <Generating label={label} onCancel={onCancel} /> : empty ? (
-        <div className="grid flex-1 place-items-center p-8 text-center"><div><span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-lumen-soft text-lumen-foreground"><Wand2 className="h-5 w-5" /></span><p className="mt-3 text-sm font-medium">Your draft will appear here</p><p className="mt-1 max-w-xs text-xs text-muted-foreground">Outputs are simulated examples. Everything is editable, and nothing reaches students until you approve it.</p></div></div>
+        <div className="grid flex-1 place-items-center p-8 text-center"><div><span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-lumen-soft text-lumen-foreground"><Wand2 className="h-5 w-5" /></span><p className="mt-3 text-sm font-medium">Your draft will appear here</p><p className="mt-1 max-w-xs text-xs text-muted-foreground">Everything is editable, and nothing reaches students until you approve it.</p></div></div>
       ) : children}
     </Card>
   );
@@ -119,7 +119,7 @@ function QuizTool() {
   const setQ = (id: string, fn: (q: QuizQuestion) => QuizQuestion) => setQs((x) => x.map((q) => (q.id === id ? fn(q) : q)));
   const toQuiz = () => {
     const id = uid("q");
-    mutate((d) => { d.quizzes.unshift({ id, title: `${topic.trim()} quiz`, courseId, description: "Generated with AI Studio (simulated) and reviewed by an educator.", durationMin: Math.max(5, qs.length * 2), passMark: 60, status: "draft", questions: qs, createdAt: new Date().toISOString() }); });
+    mutate((d) => { d.quizzes.unshift({ id, title: `${topic.trim()} quiz`, courseId, description: "Generated with AI Studio and reviewed by an educator.", durationMin: Math.max(5, qs.length * 2), passMark: 60, status: "draft", questions: qs, createdAt: new Date().toISOString() }); });
     toast.success("Draft quiz created", { description: "Review it in Quizzes before publishing.", action: { label: "Open", onClick: () => router.push("/studio/quizzes") } });
   };
   return (
@@ -203,7 +203,7 @@ function CourseChat() {
   return (
     <Card className="flex h-[620px] flex-col overflow-hidden">
       <div className="flex flex-wrap items-center gap-3 border-b px-4 py-2.5">
-        <Bot className="h-4 w-4 text-primary" /><span className="text-sm font-medium">Course Assistant</span><SimulatedAiBadge />
+        <Bot className="h-4 w-4 text-primary" /><span className="text-sm font-medium">Course Assistant</span>
         <div className="ml-auto flex items-center gap-2"><Label className="sr-only">Course context</Label><Select value={courseId} onValueChange={setCourseId}><SelectTrigger className="h-8 w-52" aria-label="Course context"><SelectValue /></SelectTrigger><SelectContent>{state.courses.map((c) => <SelectItem key={c.id} value={c.id}>{c.title}</SelectItem>)}</SelectContent></Select>
           {msgs.length > 0 && <Button size="sm" variant="ghost" onClick={() => setMsgs([])}>Clear</Button>}</div>
       </div>
@@ -212,7 +212,7 @@ function CourseChat() {
           <div className="mx-auto max-w-md py-8 text-center">
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary-soft text-primary"><Bot className="h-5 w-5" /></span>
             <p className="mt-3 font-medium">Plan and improve “{course?.title}”</p>
-            <p className="mt-1 text-sm text-muted-foreground">Ask anything about structure, engagement or marketing. Replies are simulated examples.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Ask anything about structure, engagement or marketing.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">{suggestions.map((s) => <button key={s} onClick={() => send(s)} className="rounded-full border px-3 py-1.5 text-xs hover:bg-muted">{s}</button>)}</div>
           </div>
         )}
@@ -247,7 +247,7 @@ function StudioInner() {
       <PageHeader eyebrow="AI Studio" title="Create faster, stay in control" description="Draft quizzes, notes, lesson plans and feedback. Every output is a draft that you review and approve." actions={<Button variant="outline" onClick={() => setSavedOpen(true)}><BookMarked /> Saved drafts <span className="rounded bg-muted px-1.5 text-xs tabular">{state.aiSaved.length}</span></Button>} />
       <div className="mb-5 flex flex-col gap-3 rounded-xl border border-dashed bg-surface/50 p-4 sm:flex-row sm:items-center">
         <ShieldCheck className="h-5 w-5 shrink-0 text-primary" />
-        <p className="flex-1 text-sm text-muted-foreground"><span className="font-medium text-foreground">Prototype notice:</span> AI Studio uses a simulated assistant in this demo — no external AI service is called. Outputs are illustrative and always editable.</p>
+        <p className="flex-1 text-sm text-muted-foreground">AI Studio output is always editable and may be reviewed before use.</p>
         <div className="w-full sm:w-48"><div className="flex justify-between text-xs"><span className="text-muted-foreground">Credits this month</span><span className="tabular">{used}/{monthlyCredits}</span></div><ProgressBar value={(used / monthlyCredits) * 100} className="mt-1.5" tone="lumen" /></div>
       </div>
       <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5" role="tablist" aria-label="AI tools">

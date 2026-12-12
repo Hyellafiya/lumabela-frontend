@@ -5,7 +5,6 @@ import { PageHero, FinalCTA } from "@/components/marketing/sections";
 import { AiMock, BuilderMock, CourseBuilderMock, PaymentsMock, StudentsMock } from "@/components/marketing/mocks";
 import { Reveal } from "@/components/shared/ui-bits";
 
-export const metadata = { title: "Product" };
 
 const modules = [
   { id: "builder", icon: Brush, title: "Academy builder", text: "A four-step wizard for your academy information, branding, enrolment settings and publishing — with a live preview of your public page.", visual: <BuilderMock /> },
@@ -20,7 +19,7 @@ export default function ProductPage() {
     <>
       <PageHero eyebrow="Product" title="The complete toolkit for running an online academy" description="Lumabela combines an academy website builder, a focused learning management system and a business dashboard — designed to work together from day one.">
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Button asChild size="lg" variant="ink"><Link href="/get-started">Try the prototype <ArrowRight /></Link></Button>
+          <Button asChild size="lg" variant="ink"><Link href="/get-started">Get started <ArrowRight /></Link></Button>
           <Button asChild size="lg" variant="outline"><Link href="/academy/brightpath">View a sample academy</Link></Button>
         </div>
       </PageHero>

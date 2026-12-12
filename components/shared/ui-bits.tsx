@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { FlaskConical, Sparkles, type LucideIcon } from "lucide-react";
+import { type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 
@@ -54,23 +54,6 @@ export function EmptyState({ icon: Icon, title, description, action, className }
   );
 }
 
-export function SampleBadge({ label = "Sample data", className }: { label?: string; className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full border border-dashed border-warning/50 bg-warning-soft px-2 py-0.5 text-[0.68rem] font-medium text-warning", className)}>
-      <FlaskConical className="h-3 w-3" />
-      {label}
-    </span>
-  );
-}
-
-export function SimulatedAiBadge({ className }: { className?: string }) {
-  return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full border border-dashed border-primary/40 bg-primary-soft px-2 py-0.5 text-[0.68rem] font-medium text-primary", className)}>
-      <Sparkles className="h-3 w-3" />
-      Simulated AI output
-    </span>
-  );
-}
 
 export function FadeIn({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (

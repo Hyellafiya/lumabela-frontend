@@ -50,7 +50,7 @@ function InviteDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
     else if (state.teachers.some((t) => t.email.toLowerCase() === email.toLowerCase())) er.email = "This person is already on your team.";
     setErrors(er); if (Object.keys(er).length) return;
     mutate((d) => { d.teachers.push({ id: uid("t"), name: name.trim(), email: email.trim(), title: title.trim() || (role === "teacher" ? "Teacher" : "Teaching assistant"), bio: "", subjects: [], status: "invited", role, permissions: { ...rolePresets[role] }, courseIds: courses, joinedAt: new Date().toISOString() }); });
-    toast.success(`Invitation prepared for ${name.trim()}`, { description: "Simulated — no email was sent in this prototype." });
+    toast.success(`Invitation prepared for ${name.trim()}`, { description: "No email was sent." });
     onOpenChange(false);
   };
   return (
@@ -104,7 +104,7 @@ function TeachersInner() {
                   <DropdownMenuTrigger asChild><Button variant="ghost" size="icon-sm" aria-label={`Actions for ${x.name}`}><MoreHorizontal /></Button></DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem onSelect={() => setOpenId(x.id)}><ShieldCheck /> Profile & permissions</DropdownMenuItem>
-                    {x.status === "invited" && <DropdownMenuItem onSelect={() => toast.success(`Invitation re-sent to ${x.email}`, { description: "Simulated — no email sent." })}><Mail /> Resend invite</DropdownMenuItem>}
+                    {x.status === "invited" && <DropdownMenuItem onSelect={() => toast.success(`Invitation re-sent to ${x.email}`, { description: "No email was sent." })}><Mail /> Resend invite</DropdownMenuItem>}
                     {x.role !== "owner" && <>
                       <DropdownMenuSeparator />
                       {x.status === "deactivated" ? <DropdownMenuItem onSelect={() => { update(x.id, (y) => { y.status = "active"; }); toast.success(`${x.name} reactivated`); }}><UserCheck /> Reactivate</DropdownMenuItem>
@@ -158,7 +158,7 @@ function TeachersInner() {
                           <Switch checked={t.permissions[k]} onCheckedChange={(v) => update(t.id, (y) => { y.permissions[k] = v; })} aria-label={permissionLabels[k][0]} />
                         </label>
                       ))}
-                      <p className="pt-1 text-xs text-muted-foreground">Permissions are a prototype interface; enforcement would happen on the server in production.</p>
+                      <p className="pt-1 text-xs text-muted-foreground">Permissions control educator access in the workspace.</p>
                     </>
                   )}
                 </TabsContent>

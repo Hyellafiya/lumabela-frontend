@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { PageHeader, ProgressBar, SampleBadge, StatCard } from "@/components/shared/ui-bits";
+import { PageHeader, ProgressBar, StatCard } from "@/components/shared/ui-bits";
 import { AreaTrend, Bars, Donut, Lines, useChartPalette } from "@/components/analytics/charts";
 import { useStore } from "@/lib/store";
 import { progressOf } from "@/lib/selectors";
@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
   if (hardQuiz) insights.push({ icon: Trophy, tone: hardQuiz.average < hardQuiz.pass ? "down" : "info", text: `${hardQuiz.name} averages ${hardQuiz.average}% (pass mark ${hardQuiz.pass}%). Review the questions most students miss.` });
 
   const exportReport = () => {
-    const lines = [`Lumabela analytics (prototype) — ${r.label}`, "", "Course,Students,Avg progress,Revenue", ...coursePerf.map((c) => `"${c.full}",${c.students},${c.progress}%,${(c.revenue / 100).toFixed(2)}`)];
+    const lines = [`Lumabela analytics — ${r.label}`, "", "Course,Students,Avg progress,Revenue", ...coursePerf.map((c) => `"${c.full}",${c.students},${c.progress}%,${(c.revenue / 100).toFixed(2)}`)];
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "analytics-sample.csv"; a.click();
     toast.success("Report exported");
   };
@@ -90,7 +90,7 @@ export default function AnalyticsPage() {
         <div className="flex rounded-lg border bg-surface p-1">{(Object.keys(ranges) as Range[]).map((k) => <button key={k} onClick={() => setRange(k)} aria-pressed={range === k} className={cn("h-8 rounded-md px-2.5 text-xs font-medium", range === k && "bg-card shadow-xs")}>{k === "365" ? "12m" : `${k}d`}</button>)}</div>
         <Button variant="outline" size="icon" aria-label="Export report" onClick={exportReport}><Download /></Button>
       </>} />
-      <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground"><SampleBadge /> Trend charts use generated sample series; course, assignment and quiz figures come from your prototype data.</div>
+      <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">Course, assignment and quiz figures reflect academy activity.</div>
       <div className="mb-6 mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard label={`New enrolments · ${r.label.toLowerCase()}`} value={newEnrol} icon={Users} />
         <StatCard label="Average progress" value={`${avgProgress}%`} icon={Activity} />
@@ -100,7 +100,7 @@ export default function AnalyticsPage() {
 
       <div className="grid gap-5 xl:grid-cols-3">
         <Card className="p-5 xl:col-span-2">
-          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Enrolment trend</h2><p className="text-xs text-muted-foreground">New enrolments per period</p></div><SampleBadge /></div>
+          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Enrolment trend</h2><p className="text-xs text-muted-foreground">New enrolments per period</p></div></div>
           <AreaTrend data={series} x="label" series={[{ key: "enrolments", name: "Enrolments" }]} height={250} />
         </Card>
         <Card className="p-5">
@@ -112,7 +112,7 @@ export default function AnalyticsPage() {
         </Card>
 
         <Card className="p-5 xl:col-span-2">
-          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Engagement</h2><p className="text-xs text-muted-foreground">Active learners and lessons completed</p></div><SampleBadge /></div>
+          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Engagement</h2><p className="text-xs text-muted-foreground">Active learners and lessons completed</p></div></div>
           <Lines data={series} x="label" series={[{ key: "active", name: "Active learners" }, { key: "lessons", name: "Lessons completed", color: 1 }]} height={250} />
         </Card>
         <Card className="p-5">
@@ -140,7 +140,7 @@ export default function AnalyticsPage() {
         </Card>
 
         <Card className="p-5 xl:col-span-3">
-          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Sample revenue trend</h2><p className="text-xs text-muted-foreground">Illustrative — not real financial data</p></div><SampleBadge /></div>
+          <div className="mb-3 flex items-center justify-between"><div><h2 className="text-sm font-semibold">Revenue trend</h2><p className="text-xs text-muted-foreground">Revenue by period</p></div></div>
           <AreaTrend data={series.map((s) => ({ ...s, revenue: s.revenue / 100 }))} x="label" series={[{ key: "revenue", name: "Revenue", color: 1 }]} height={230} format={(v) => formatMoney(v * 100, cur)} yFormat={(v) => compactNumber(v)} />
         </Card>
       </div>

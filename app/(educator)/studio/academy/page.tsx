@@ -130,7 +130,7 @@ function BuilderInner() {
     setDraft((d) => ({ ...d, published: true }));
     setPublishing(false);
     setCelebrate(true);
-    toast.success("Your academy is live (prototype)");
+    toast.success("Your academy is live");
   };
 
   return (
@@ -315,7 +315,7 @@ function BuilderInner() {
             <motion.div initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} className="w-full max-w-md rounded-2xl border bg-card p-8 text-center shadow-lift" onClick={(e) => e.stopPropagation()}>
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lumen-soft text-lumen-foreground"><PartyPopper className="h-6 w-6" /></span>
               <h2 className="mt-4 text-lg font-semibold">{state.academy.name} is published</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Your academy page is live in this prototype at <span className="font-mono">/academy/{state.academy.slug}</span>.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Your academy page is live at <span className="font-mono">/academy/{state.academy.slug}</span>.</p>
               <div className="mt-6 grid gap-2 sm:grid-cols-2">
                 <Button variant="outline" onClick={() => setCelebrate(false)}>Keep editing</Button>
                 <Button asChild><Link href={`/academy/${state.academy.slug}`}>View academy <ArrowRight /></Link></Button>

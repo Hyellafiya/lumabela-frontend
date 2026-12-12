@@ -26,7 +26,7 @@ function SignInInner() {
     setLoading(true);
     await sleep(600);
     mutate((d) => { d.session.role = r; d.session.onboarded = true; });
-    toast.success(r === "educator" ? "Welcome to the educator demo workspace" : "Welcome to the student portal demo");
+    toast.success(r === "educator" ? "Welcome to the educator workspace" : "Welcome to the student portal");
     router.push(r === "educator" ? "/studio" : "/learn");
   };
 
@@ -44,7 +44,7 @@ function SignInInner() {
     <div className="w-full max-w-md">
       <div className="rounded-2xl border bg-card p-6 shadow-lift sm:p-8">
         <h1 className="text-xl font-semibold tracking-tight">Sign in to Lumabela</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Any email and password will work — this is a demo sign-in, nothing is checked or stored on a server.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Any email and password will work — nothing is checked or stored on a server.</p>
         <div role="radiogroup" aria-label="Account" className="mt-6 grid grid-cols-2 gap-2 rounded-xl bg-surface p-1">
           {([["educator", "Educator", School], ["student", "Student", GraduationCap]] as const).map(([v, l, I]) => (
             <button key={v} type="button" role="radio" aria-checked={role === v} onClick={() => setRole(v)} className={cn("flex h-10 items-center justify-center gap-2 rounded-lg text-sm transition-all", role === v ? "bg-card font-medium shadow-xs" : "text-muted-foreground")}>
@@ -59,7 +59,7 @@ function SignInInner() {
             <FieldError message={errors.email} />
           </div>
           <div>
-            <div className="flex items-center justify-between"><Label htmlFor="password">Password</Label><button type="button" onClick={() => toast.info("Password reset is not available in the prototype.")} className="text-xs text-muted-foreground hover:text-foreground">Forgot password?</button></div>
+            <div className="flex items-center justify-between"><Label htmlFor="password">Password</Label><button type="button" onClick={() => toast.info("Password reset is not available.")} className="text-xs text-muted-foreground hover:text-foreground">Forgot password?</button></div>
             <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1.5" aria-invalid={!!errors.password} />
             <FieldError message={errors.password} />
           </div>
@@ -67,8 +67,8 @@ function SignInInner() {
         </form>
         <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>
         <div className="grid gap-2">
-          <Button variant="outline" size="lg" onClick={() => enter("educator")} disabled={loading}><School /> Enter educator demo</Button>
-          <Button variant="outline" size="lg" onClick={() => enter("student")} disabled={loading}><GraduationCap /> Enter student demo</Button>
+          <Button variant="outline" size="lg" onClick={() => enter("educator")} disabled={loading}><School /> Enter educator workspace</Button>
+          <Button variant="outline" size="lg" onClick={() => enter("student")} disabled={loading}><GraduationCap /> Enter student portal</Button>
         </div>
       </div>
       <p className="mt-5 text-center text-sm text-muted-foreground">New to Lumabela? <Link href="/get-started" className="inline-flex items-center gap-1 font-medium text-foreground hover:underline">Create a workspace <ArrowRight className="h-3.5 w-3.5" /></Link></p>

@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, BookOpen, CalendarDays, ChevronsLeft, ChevronsRight, ClipboardList, CreditCard, ExternalLink, FlaskConical, GraduationCap,
+  BarChart3, BookOpen, CalendarDays, ChevronsLeft, ChevronsRight, ClipboardList, CreditCard, ExternalLink, GraduationCap,
   Home, LayoutTemplate, ListChecks, LogOut, Menu, MessageSquare, Settings, Sparkles, Users, UserRoundCog,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -113,12 +113,6 @@ export function EducatorShell({ children }: { children: React.ReactNode }) {
         <div className="my-3 h-px bg-border" />
         <div className="-mx-1 flex-1 overflow-y-auto px-1 scrollbar-none"><NavList collapsed={collapsed} /></div>
         <div className="mt-3 space-y-2">
-          {!collapsed && (
-            <div className="rounded-xl border border-dashed border-warning/40 bg-warning-soft/60 p-3 text-[0.72rem] leading-relaxed text-warning">
-              <div className="mb-0.5 flex items-center gap-1.5 font-semibold"><FlaskConical className="h-3.5 w-3.5" /> Prototype workspace</div>
-              Sample data, simulated payments and AI. Changes are saved in this browser only.
-            </div>
-          )}
           <Button variant="ghost" size="sm" className={cn("w-full text-muted-foreground", collapsed ? "justify-center px-0" : "justify-start")} onClick={() => setCollapsed((c) => !c)} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
             {collapsed ? <ChevronsRight /> : <><ChevronsLeft /> Collapse</>}
           </Button>
@@ -132,7 +126,6 @@ export function EducatorShell({ children }: { children: React.ReactNode }) {
           <AcademySwitcher collapsed={false} />
           <div className="my-3 h-px bg-border" />
           <div className="flex-1 overflow-y-auto"><NavList collapsed={false} onNavigate={() => setMobileOpen(false)} /></div>
-          <div className="mt-3 rounded-xl border border-dashed border-warning/40 bg-warning-soft/60 p-3 text-[0.72rem] text-warning">Prototype workspace · sample data</div>
         </SheetContent>
       </Sheet>
 
@@ -158,7 +151,7 @@ export function EducatorShell({ children }: { children: React.ReactNode }) {
               <DropdownMenuItem onClick={() => router.push(`/academy/${state.academy.slug}`)}><ExternalLink className="mr-2 h-4 w-4" /> View public academy</DropdownMenuItem>
               <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = "student"; }); router.push("/learn"); }}><GraduationCap className="mr-2 h-4 w-4" /> Switch to student portal</DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = null; }); router.push("/"); }}><LogOut className="mr-2 h-4 w-4" /> Exit demo</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => { mutate((d) => { d.session.role = null; }); router.push("/"); }}><LogOut className="mr-2 h-4 w-4" /> Sign out</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </header>

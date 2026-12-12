@@ -64,15 +64,14 @@ export default function StudentProfile() {
       </section>
 
       <section className="space-y-3 rounded-xl border bg-card p-5">
-        <h2 className="font-semibold">Prototype session</h2>
         <p className="text-sm text-muted-foreground">You&apos;re viewing Lumabela as a sample student. Nothing here is a real account.</p>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Button variant="outline" onClick={() => { mutate((d) => { d.session.role = "educator"; }); router.push("/studio"); }}><LayoutDashboard /> Switch to educator studio</Button>
           <AlertDialog>
-            <AlertDialogTrigger asChild><Button variant="ghost"><RotateCcw /> Reset sample data</Button></AlertDialogTrigger>
+            <AlertDialogTrigger asChild><Button variant="ghost"><RotateCcw /> Reset data</Button></AlertDialogTrigger>
             <AlertDialogContent>
-              <AlertDialogHeader><AlertDialogTitle>Reset all prototype data?</AlertDialogTitle><AlertDialogDescription>This clears everything saved in this browser and restores the original sample academy.</AlertDialogDescription></AlertDialogHeader>
-              <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { reset(); toast.success("Sample data restored"); }}>Reset</AlertDialogAction></AlertDialogFooter>
+              <AlertDialogHeader><AlertDialogTitle>Reset all academy data?</AlertDialogTitle><AlertDialogDescription>This clears everything saved in this browser and restores the original academy.</AlertDialogDescription></AlertDialogHeader>
+              <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => { reset(); toast.success("Data restored"); }}>Reset</AlertDialogAction></AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
           <Button variant="ghost" className="text-destructive hover:text-destructive sm:ml-auto" onClick={() => { mutate((d) => { d.session.role = null; }); router.push("/"); }}><LogOut /> Sign out</Button>

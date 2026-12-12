@@ -56,7 +56,7 @@ function StudentForm({ open, onOpenChange, editing }: { open: boolean; onOpenCha
         d.activities.unshift({ id: uid("act"), kind: "enrolment", text: `${f.name.trim()} was added as a student`, at: now });
       }
     });
-    toast.success(editing ? "Student updated" : f.status === "invited" ? "Invitation prepared (simulated — no email sent)" : "Student added");
+    toast.success(editing ? "Student updated" : f.status === "invited" ? "Invitation prepared — no email sent" : "Student added");
     onOpenChange(false);
   };
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((x) => ({ ...x, [k]: v }));
@@ -255,7 +255,7 @@ function StudentsInner() {
       <StudentForm open={formOpen} onOpenChange={setFormOpen} editing={editing} />
       <AlertDialog open={!!toDelete} onOpenChange={(o) => !o && setToDelete(null)}>
         <AlertDialogContent>
-          <AlertDialogHeader><AlertDialogTitle>Remove {toDelete?.name}?</AlertDialogTitle><AlertDialogDescription>Their enrolments and submissions will be removed from this prototype.</AlertDialogDescription></AlertDialogHeader>
+          <AlertDialogHeader><AlertDialogTitle>Remove {toDelete?.name}?</AlertDialogTitle><AlertDialogDescription>Their enrolments and submissions will be removed.</AlertDialogDescription></AlertDialogHeader>
           <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={remove} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Remove student</AlertDialogAction></AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { PageHero, FinalCTA, SectionHeading } from "@/components/marketing/sections";
 import { Reveal } from "@/components/shared/ui-bits";
 
-export const metadata = { title: "For Educators" };
 
 const steps = [
   ["Create your workspace", "Choose your account type and tell us about your teaching."],

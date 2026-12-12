@@ -1,5 +1,5 @@
 // Local persistence adapter. Swappable for a real API client later.
-const KEY = "lumabela:prototype:v1";
+const KEY = "lumabela:academy:v1";
 
 export const storage = {
   load<T>(): T | null {
@@ -16,7 +16,7 @@ export const storage = {
     try {
       window.localStorage.setItem(KEY, JSON.stringify(value));
     } catch {
-      // Storage full or blocked (e.g. private mode) — the prototype keeps working in memory.
+      // Storage full or blocked (e.g. private mode) — keep working in memory.
     }
   },
   clear() {

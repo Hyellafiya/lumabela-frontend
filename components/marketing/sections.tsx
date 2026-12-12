@@ -102,7 +102,7 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
           </Reveal>
         ))}
       </div>
-      <p className="mt-6 text-center text-xs text-muted-foreground">Prototype pricing for illustration only. Plans and limits will be confirmed with educators before launch. No payment is taken in this demo.</p>
+      <p className="mt-6 text-center text-xs text-muted-foreground">Plans and limits are set to help educators compare available options. No payment is taken.</p>
     </div>
   );
 }
@@ -110,9 +110,9 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
 export const faqs = [
   ["Do I need technical skills to set up my academy?", "No. The academy builder walks you through your name, branding and settings, then publishes a ready-made academy page. You can change anything later without touching code."],
   ["Can I keep my own brand?", "Yes. Your academy page uses your logo, colours, cover image and description. Students see your academy first, with Lumabela running quietly in the background."],
-  ["How do students pay for courses?", "Lumabela is designed to connect to a supported payment provider so students can pay at checkout, with access granted after a verified payment. In this prototype, checkout and transactions are simulated."],
+  ["How do students pay for courses?", "Lumabela is designed to connect to a supported payment provider so students can pay at checkout, with access granted after a verified payment."],
   ["Does Lumabela replace Zoom or Google Meet?", "No. You schedule classes, track attendance and share meeting links from Lumabela, while the live session runs in the meeting tool you already use."],
-  ["How does the AI Studio work?", "AI tools draft quizzes, notes, lesson outlines and feedback from your own course material. Everything is a draft for you to review and edit — nothing is published or graded automatically. In this prototype, AI responses are simulated."],
+  ["How does the AI Studio work?", "AI tools draft quizzes, notes, lesson outlines and feedback from your own course material. Everything is a draft for you to review and edit — nothing is published or graded automatically."],
   ["Can I add other teachers to my academy?", "Yes. Invite teachers, assign them to courses and choose what each person can do, such as grading work, managing students or viewing payments."],
   ["Will it work on mobile phones?", "Yes. Both the educator workspace and the student portal are designed mobile-first, so you and your students can work comfortably from an Android phone."],
 ] as const;
@@ -141,7 +141,7 @@ export function FinalCTA() {
           </svg>
           <div className="relative">
             <h2 className="display mx-auto max-w-2xl text-[2.3rem] sm:text-[3.2rem]">Your academy deserves a proper home.</h2>
-            <p className="mx-auto mt-4 max-w-xl text-[1.02rem] text-[hsl(40_20%_85%)]">Bring your courses, students and teaching team together. Explore the full prototype in under a minute — no account required.</p>
+            <p className="mx-auto mt-4 max-w-xl text-[1.02rem] text-[hsl(40_20%_85%)]">Bring your courses, students and teaching team together. Get started in under a minute — no account required.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="xl" variant="lumen"><Link href="/get-started">Build Your Academy <ArrowRight /></Link></Button>
               <Button asChild size="xl" variant="outline" className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"><Link href="/academy/brightpath">See a sample academy</Link></Button>

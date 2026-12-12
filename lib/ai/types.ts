@@ -1,7 +1,7 @@
 import type { AiTool, QuizQuestion } from "@/types";
 
 /**
- * Provider-agnostic contract for AI Studio. The prototype ships a simulated provider;
+ * Provider-agnostic contract for AI Studio.
  * a production build would implement the same interface on the server (never in the browser)
  * and keep every output as a draft until an educator approves it.
  */

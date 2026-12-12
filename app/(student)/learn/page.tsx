@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarDays, ClipboardList, MessageSquareQuote, PlayCircle, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CoverArt } from "@/components/shared/cover-art";
-import { EmptyState, FadeIn, ProgressBar, SampleBadge } from "@/components/shared/ui-bits";
+import { EmptyState, FadeIn, ProgressBar } from "@/components/shared/ui-bits";
 import { PersonAvatar } from "@/components/shared/avatar";
 import { useStudent } from "@/lib/student";
 import { lessonCount } from "@/lib/selectors";
@@ -35,7 +35,6 @@ export default function LearnHome() {
             <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{greeting()}, {student?.name.split(" ")[0]}.</h1>
             <p className="mt-1 text-sm text-muted-foreground">You&apos;re {overall}% through your learning at {state.academy.name}. Keep the streak going.</p>
           </div>
-          <SampleBadge label="Prototype · sample student" />
         </div>
       </FadeIn>
 
@@ -122,7 +121,6 @@ export default function LearnHome() {
           ))}
         </div>
       </section>
-      <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><CalendarDays className="h-3.5 w-3.5" /> All content in this portal is sample data for the prototype.</p>
     </div>
   );
 }

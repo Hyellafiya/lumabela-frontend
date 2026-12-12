@@ -59,7 +59,7 @@ export default function HomePage() {
               <Button asChild size="xl" variant="ink"><Link href="/get-started">Build Your Academy <ArrowRight /></Link></Button>
               <Button asChild size="xl" variant="outline"><Link href="/product">Explore Lumabela</Link></Button>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Interactive prototype · no sign-up or payment details needed</p>
+            <p className="mt-4 text-xs text-muted-foreground">No sign-up or payment details needed</p>
           </FadeIn>
           <FadeIn delay={0.15} className="relative mx-auto mt-14 max-w-5xl">
             <div className="pointer-events-none absolute -inset-x-10 -bottom-10 top-10 rounded-[3rem] bg-primary/10 blur-3xl" />
@@ -171,7 +171,7 @@ export default function HomePage() {
       {/* 12. FAQ */}
       <section className="border-t bg-surface/50">
         <div className="container grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
-          <SectionHeading eyebrow="FAQ" title="Questions educators ask us" description="Can't find what you're looking for? Explore the prototype — every part of it is clickable." />
+          <SectionHeading eyebrow="FAQ" title="Questions educators ask us" description="Can't find what you're looking for? Explore every part of the platform." />
           <Reveal><FAQ /></Reveal>
         </div>
       </section>
