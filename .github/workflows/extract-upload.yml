@@ -25,8 +25,8 @@ jobs:
           mkdir -p /tmp/lumabela-upload
           unzip -q lumabela-frontend.zip -d /tmp/lumabela-upload
           test -d /tmp/lumabela-upload/lumabela
-          find /tmp/lumabela-upload/lumabela -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} . \;
-          rm -rf .git
+          rm -rf /tmp/lumabela-upload/lumabela/.git
+          find /tmp/lumabela-upload/lumabela -mindepth 1 -maxdepth 1 -exec cp -a {} . \;
           rm -f lumabela-frontend.zip
           git status --short
 
