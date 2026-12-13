@@ -1,0 +1,41 @@
+name: Extract uploaded frontend archive
+
+on:
+  push:
+    paths:
+      - "lumabela-frontend.zip"
+      - ".github/workflows/extract-upload.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract project files
+        run: |
+          test -f lumabela-frontend.zip
+          mkdir -p /tmp/lumabela-upload
+          unzip -q lumabela-frontend.zip -d /tmp/lumabela-upload
+          test -d /tmp/lumabela-upload/lumabela
+          find /tmp/lumabela-upload/lumabela -mindepth 1 -maxdepth 1 ! -name .git -exec cp -a {} . \;
+          rm -rf .git
+          rm -f lumabela-frontend.zip
+          git status --short
+
+      - name: Commit extracted project
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Replace repository with uploaded Lumabela frontend"
+            git push
+          fi
