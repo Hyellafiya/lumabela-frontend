@@ -59,7 +59,7 @@ export default function HomePage() {
               <Button asChild size="xl" variant="ink"><Link href="/get-started">Build Your Academy <ArrowRight /></Link></Button>
               <Button asChild size="xl" variant="outline"><Link href="/product">Explore Lumabela</Link></Button>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">Interactive prototype · no sign-up or payment details needed</p>
+            <p className="mt-4 text-xs text-muted-foreground">Built for educators, tutors and growing academies</p>
           </FadeIn>
           <FadeIn delay={0.15} className="relative mx-auto mt-14 max-w-5xl">
             <div className="pointer-events-none absolute -inset-x-10 -bottom-10 top-10 rounded-[3rem] bg-primary/10 blur-3xl" />
@@ -71,7 +71,7 @@ export default function HomePage() {
       {/* 2. Product showcase */}
       <section className="border-y bg-surface/50">
         <div className="container py-16 sm:py-20">
-          <SectionHeading align="center" eyebrow="One workspace" title="Everything an academy runs on" description="Replace the patchwork of chat groups, spreadsheets, shared drives and manual payment checks with one connected system." />
+          <SectionHeading align="center" eyebrow="One workspace" title="Everything an academy runs on" description="Bring your academy, courses, learners and teaching resources together in one connected system." />
           <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
             {[
               [Brush, "Academy website", "Branded public page and course catalogue"],
